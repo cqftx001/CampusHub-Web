@@ -15,6 +15,7 @@ import {
   CreateListingPage,
 } from "./pages/CreateListingPage";
 
+import { AssistantPage } from "./pages/AssistantPage";
 import { MessagesPage } from "./pages/MessagesPage";
 import { OrdersPage } from "./pages/OrdersPage";
 import { SignupPage } from "./pages/SignupPage";
@@ -79,6 +80,11 @@ export default function App() {
         <Route
           path="/messages"
           element={<MessagesPage />}
+        />
+
+        <Route
+          path="/assistant"
+          element={<AssistantPage />}
         />
 
         <Route
