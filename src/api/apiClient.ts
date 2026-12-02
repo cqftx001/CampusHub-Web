@@ -41,7 +41,27 @@ async function parseResponse<T>(
   return body;
 }
 
+const REFRESH_LOCK_NAME = "campushub:token-refresh";
+
+/**
+ * Every tab shares one refresh-token cookie, and the server treats a reused
+ * (already rotated) refresh token as theft and revokes the whole session.
+ * Two tabs refreshing at once (e.g. both restored on browser start) would
+ * therefore log the user out. The Web Locks API serializes refreshes across
+ * tabs of the same origin, so the second tab sends the already-rotated cookie.
+ */
 async function requestNewAccessToken(): Promise<void> {
+  if (typeof navigator !== "undefined" && navigator.locks) {
+    await navigator.locks.request(REFRESH_LOCK_NAME, () =>
+      rotateRefreshToken(),
+    );
+    return;
+  }
+
+  await rotateRefreshToken();
+}
+
+async function rotateRefreshToken(): Promise<void> {
   const response = await fetch(
     `${API_BASE_URL}/api/auth/token/refresh`,
     {

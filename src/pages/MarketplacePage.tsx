@@ -6,6 +6,7 @@ import {
 } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ApiError } from "../types/api";
+import { AppNavLinks } from "../components/layout/AppHeader";
 import { useAuth } from "../auth/AuthContext";
 import {
   useMarketplaceCatalog,
@@ -28,6 +29,7 @@ import type {
   ListingSearchParams,
 } from "../types/marketplace";
 import "../styles/marketplace.css";
+import "../styles/orders-chat.css";
 
 const PAGE_SIZE = 12;
 
@@ -184,12 +186,7 @@ export function MarketplacePage() {
             Sell an item
           </Link>
 
-          <Link
-            className="header-action"
-            to="/marketplace/mine"
-          >
-            My listings
-          </Link>
+          <AppNavLinks />
 
           <button
             type="button"

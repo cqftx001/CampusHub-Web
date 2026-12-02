@@ -1,0 +1,483 @@
+/* Orders, listing actions, and real-time chat. Uses the --market-* tokens from marketplace.css. */
+
+.header-action.active {
+  background: rgb(255 255 255 / 14%);
+}
+
+.header-messages {
+  position: relative;
+}
+
+.unread-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #ff5a4f;
+  vertical-align: middle;
+}
+
+/* ---------- Listing actions ---------- */
+
+.listing-actions {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--market-soft-blue);
+}
+
+.listing-actions.own-listing p {
+  margin: 5px 0 0;
+  color: var(--market-muted);
+  font-size: 0.88rem;
+}
+
+.listing-actions.own-listing a {
+  color: var(--market-blue);
+  font-weight: 700;
+}
+
+.listing-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.listing-action-buttons button,
+.seller-order-link {
+  padding: 10px 16px;
+  border: 1px solid var(--market-blue);
+  border-radius: 10px;
+  font-weight: 750;
+}
+
+.listing-action-buttons .primary {
+  color: #ffffff;
+  background: var(--market-blue);
+}
+
+.listing-action-buttons .secondary,
+.seller-order-link {
+  color: var(--market-blue);
+  background: #ffffff;
+}
+
+.reserve-form {
+  display: grid;
+  gap: 10px;
+}
+
+.reserve-form label {
+  font-weight: 750;
+}
+
+.reserve-form label span {
+  color: var(--market-muted);
+  font-weight: 500;
+}
+
+.reserve-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--market-line);
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.reserve-hint {
+  margin: 0;
+  color: var(--market-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.listing-action-error {
+  margin: 12px 0 0;
+  color: #8f231b;
+  font-weight: 650;
+}
+
+/* ---------- Orders ---------- */
+
+.orders-content {
+  width: min(100% - 32px, 1000px);
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+
+.orders-heading h1 {
+  margin: 0 0 8px;
+}
+
+.orders-heading p:last-child {
+  max-width: 620px;
+  margin: 0 0 20px;
+  color: var(--market-muted);
+  line-height: 1.55;
+}
+
+.orders-success {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #b9e2c5;
+  border-radius: 12px;
+  color: #1d5e33;
+  background: #eefaf1;
+  font-weight: 650;
+}
+
+.order-list {
+  display: grid;
+  gap: 14px;
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 22px;
+  padding: 18px;
+  border: 1px solid var(--market-line);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 7px 20px rgb(23 35 61 / 4%);
+}
+
+.order-main h2 {
+  margin: 8px 0 4px;
+  font-size: 1.1rem;
+}
+
+.order-meta,
+.order-note {
+  margin: 0;
+  color: var(--market-muted);
+  font-size: 0.86rem;
+}
+
+.order-note {
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.order-status.status-reserved {
+  color: #8a5a00;
+  background: #fff3d6;
+}
+
+.order-status.status-completed {
+  color: #1d5e33;
+  background: #e3f6e8;
+}
+
+.order-status.status-cancelled {
+  color: #5c6475;
+  background: #eceff4;
+}
+
+.seller-listing-status.status-reserved {
+  color: #8a5a00;
+  background: #fff3d6;
+}
+
+/* ---------- Chat ---------- */
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  width: min(100% - 32px, 1180px);
+  height: calc(100vh - 76px - 48px);
+  min-height: 480px;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid var(--market-line);
+  border-radius: var(--market-radius);
+  background: #ffffff;
+}
+
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--market-line);
+}
+
+.chat-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  border-bottom: 1px solid var(--market-line);
+}
+
+.chat-sidebar-heading h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.connection-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #5c6475;
+  background: #eceff4;
+}
+
+.connection-badge.connected {
+  color: #1d5e33;
+  background: #e3f6e8;
+}
+
+.connection-badge.reconnecting,
+.connection-badge.connecting {
+  color: #8a5a00;
+  background: #fff3d6;
+}
+
+.conversation-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.conversation-item {
+  display: grid;
+  gap: 3px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--market-line);
+}
+
+.conversation-item:hover {
+  background: var(--market-canvas);
+}
+
+.conversation-item.active {
+  background: var(--market-soft-blue);
+}
+
+.conversation-title {
+  overflow: hidden;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-role {
+  color: var(--market-blue);
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.conversation-preview {
+  overflow: hidden;
+  color: var(--market-muted);
+  font-size: 0.86rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chat-empty,
+.chat-muted {
+  margin: auto;
+  padding: 18px;
+  color: var(--market-muted);
+  text-align: center;
+}
+
+.chat-thread-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--market-line);
+}
+
+.chat-thread-header > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-thread-header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-thread-header span {
+  color: var(--market-muted);
+  font-size: 0.8rem;
+}
+
+.chat-back {
+  display: none;
+  font-size: 1.2rem;
+}
+
+.chat-listing-link {
+  color: var(--market-blue);
+  font-size: 0.86rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 18px;
+  overflow-y: auto;
+  background: var(--market-canvas);
+}
+
+.chat-load-older {
+  align-self: center;
+  padding: 6px 12px;
+  border: 1px solid var(--market-line);
+  border-radius: 999px;
+  color: var(--market-muted);
+  background: #ffffff;
+  font-size: 0.8rem;
+}
+
+.chat-bubble-row {
+  display: flex;
+}
+
+.chat-bubble-row.mine {
+  justify-content: flex-end;
+}
+
+.chat-bubble {
+  max-width: min(75%, 520px);
+  padding: 9px 13px;
+  border-radius: 16px 16px 16px 4px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgb(23 35 61 / 6%);
+}
+
+.chat-bubble-row.mine .chat-bubble {
+  border-radius: 16px 16px 4px 16px;
+  color: #ffffff;
+  background: var(--market-blue);
+}
+
+.chat-bubble.sending {
+  opacity: 0.7;
+}
+
+.chat-bubble-row.mine .chat-bubble.failed {
+  color: #8f231b;
+  background: #fde8e6;
+}
+
+.chat-bubble p {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-bubble-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.chat-bubble-meta button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.chat-inline-error,
+.chat-send-error {
+  margin: 8px 18px;
+  color: #8f231b;
+  font-size: 0.86rem;
+}
+
+.chat-inline-error button {
+  border: 0;
+  color: var(--market-blue);
+  background: none;
+  font-weight: 750;
+}
+
+.chat-composer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--market-line);
+}
+
+.chat-composer textarea {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--market-line);
+  border-radius: 12px;
+  font: inherit;
+  resize: none;
+}
+
+.chat-composer button {
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  color: #ffffff;
+  background: var(--market-blue);
+  font-weight: 750;
+}
+
+@media (max-width: 760px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+    width: 100%;
+    height: calc(100vh - 76px);
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .chat-layout.has-thread .chat-sidebar {
+    display: none;
+  }
+
+  .chat-layout:not(.has-thread) .chat-thread {
+    display: none;
+  }
+
+  .chat-back {
+    display: block;
+  }
+
+  .order-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

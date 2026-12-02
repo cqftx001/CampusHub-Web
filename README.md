@@ -35,6 +35,22 @@ The application is built with **React, TypeScript, and Vite** and communicates w
 - Filter personal listings by status
 - Change listing status
 
+### Orders
+
+- Reserve a listing for in-person pickup, with an optional pickup note
+- Buying / Selling order views
+- Seller marks an order picked up; either side cancels before that
+- Conflict handling: "someone else just reserved this" and stale-status (409) refresh
+
+### Real-time messaging
+
+- "Message seller" opens (or reuses) a conversation for the listing
+- One STOMP-over-WebSocket connection per tab, JWT sent in the STOMP `CONNECT` frame
+- Optimistic sending with a client-generated idempotency key (`clientMessageId`), deduped against the server echo
+- REST fallback when the socket is down, and idempotent retry for failed messages
+- Exponential-backoff reconnect; after reconnect the open thread catches up with a keyset cursor (`after=<messageId>`)
+- Live conversation list, unread indicator, and scroll-up history (`before=<messageId>`)
+
 ---
 
 ## Tech Stack
@@ -46,6 +62,7 @@ The application is built with **React, TypeScript, and Vite** and communicates w
 | Build Tool | Vite 8 |
 | Routing | React Router 8 |
 | API Communication | Fetch-based typed API client |
+| Real-time | STOMP over WebSocket (`@stomp/stompjs`) |
 | Linting | Oxlint |
 
 ---
@@ -63,6 +80,7 @@ src/
 ├── features/        # Feature-oriented frontend logic
 ├── hooks/           # Custom React hooks
 ├── pages/           # Route-level pages
+├── realtime/        # Chat socket (STOMP client) and ChatProvider
 ├── styles/          # Shared styling
 ├── types/           # TypeScript domain/API types
 ├── App.tsx          # Application routes
@@ -81,6 +99,9 @@ src/
 /marketplace/new                    Create listing
 /marketplace/mine                   Manage personal listings
 /marketplace/listings/:listingId    Listing details
+/orders?role=BUYER|SELLER           Orders
+/messages                           Conversations
+/messages/:conversationId           Chat thread
 ```
 
 Marketplace routes are protected and require authentication.
@@ -107,6 +128,20 @@ GET    /api/marketplace/listings/mine
 POST   /api/marketplace/listings
 PATCH  /api/marketplace/listings/:listingId/status
 POST   /api/marketplace/images
+
+POST   /api/orders
+GET    /api/orders?role=BUYER|SELLER
+POST   /api/orders/:orderId/cancel
+POST   /api/orders/:orderId/complete
+
+POST   /api/conversations
+GET    /api/conversations
+GET    /api/conversations/:id/messages?before=|after=
+POST   /api/conversations/:id/messages
+
+WS     /ws   (STOMP)
+       SEND      /app/conversations/:id/messages
+       SUBSCRIBE /user/queue/messages, /user/queue/errors
 ```
 
 Search parameters are encoded through `URLSearchParams`, while request and response payloads use TypeScript types to keep frontend-backend contracts explicit.
@@ -190,8 +225,8 @@ The frontend separates **route-level pages**, **reusable components**, **domain 
 - [x] Personal listing management
 - [ ] Listing editing and deletion
 - [ ] Campus/location-based marketplace discovery
-- [ ] Order workflow
-- [ ] Real-time messaging
+- [x] Order workflow (reserve / complete / cancel)
+- [x] Real-time messaging
 - [ ] Payment integration
 - [ ] AI marketplace assistant
 - [ ] Personalized recommendation system

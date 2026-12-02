@@ -76,6 +76,7 @@ export interface ListingSearchParams {
 
 export type ListingStatus =
   | "ACTIVE"
+  | "RESERVED"
   | "SOLD"
   | "WITHDRAWN";
 
