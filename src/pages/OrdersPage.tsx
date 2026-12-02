@@ -166,7 +166,8 @@ export function OrdersPage() {
             <p>
               A reservation holds the item until the in-person hand-off. The
               seller completes it after pickup; either side can cancel before
-              that.
+              that. Reservations that are not picked up in time are cancelled
+              automatically and the item goes back on sale.
             </p>
           </div>
         </div>
@@ -297,9 +298,7 @@ function OrderRow({
   onMessage,
 }: OrderRowProps) {
   const isOpen = order.status === "RESERVED";
-  const cancelledByMe =
-    order.cancelledByAccountId ===
-    (role === "BUYER" ? order.buyerAccountId : order.sellerAccountId);
+  const myReason = role === "BUYER" ? "BUYER" : "SELLER";
 
   return (
     <article className="order-row">
@@ -312,8 +311,8 @@ function OrderRow({
 
         <p className="order-meta">
           Reserved {formatMarketplaceDate(order.createdAt)}
-          {order.status === "CANCELLED" &&
-            (cancelledByMe ? " · cancelled by you" : " · cancelled by the other party")}
+          {isOpen && ` · expires ${formatMarketplaceDate(order.expiresAt)}`}
+          {order.status === "CANCELLED" && ` · ${describeCancel(order, myReason)}`}
           {order.status === "COMPLETED" &&
             ` · completed ${formatMarketplaceDate(order.updatedAt)}`}
         </p>
@@ -352,6 +351,15 @@ function OrderRow({
       </div>
     </article>
   );
+}
+
+function describeCancel(order: Order, myReason: "BUYER" | "SELLER"): string {
+  if (order.cancelReason === "TIMEOUT") {
+    return "expired (not picked up in time)";
+  }
+  return order.cancelReason === myReason
+    ? "cancelled by you"
+    : "cancelled by the other party";
 }
 
 function describeOrderError(error: unknown): string {

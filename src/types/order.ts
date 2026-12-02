@@ -5,6 +5,9 @@ export type OrderStatus =
 
 export type OrderRole = "BUYER" | "SELLER";
 
+/** TIMEOUT = nobody completed the hand-off before expiresAt. */
+export type CancelReason = "BUYER" | "SELLER" | "TIMEOUT";
+
 export interface Order {
   id: string;
   listingId: string;
@@ -16,6 +19,8 @@ export interface Order {
   status: OrderStatus;
   pickupNote: string | null;
   cancelledByAccountId: string | null;
+  cancelReason: CancelReason | null;
+  expiresAt: string;
   version: number;
   createdAt: string;
   updatedAt: string;
