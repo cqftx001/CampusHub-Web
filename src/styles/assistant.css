@@ -1,0 +1,208 @@
+/* Shopping assistant page. Uses the --market-* tokens from marketplace.css. */
+
+.assistant-content {
+  width: min(100% - 32px, 820px);
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+
+.assistant-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.assistant-heading h1 {
+  margin: 0 0 8px;
+}
+
+.assistant-heading p:last-child {
+  max-width: 620px;
+  margin: 0 0 20px;
+  color: var(--market-muted);
+  line-height: 1.55;
+}
+
+.assistant-reset {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--market-line);
+  border-radius: 999px;
+  color: var(--market-ink);
+  background: var(--market-card);
+}
+
+.assistant-chat {
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--market-line);
+  border-radius: var(--market-radius);
+  background: var(--market-card);
+}
+
+.assistant-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assistant-examples button {
+  padding: 8px 14px;
+  border: 1px solid var(--market-line);
+  border-radius: 999px;
+  color: var(--market-blue);
+  background: var(--market-soft-blue);
+}
+
+.assistant-line {
+  display: flex;
+  max-width: 85%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assistant-line.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.assistant-line.assistant {
+  align-self: flex-start;
+}
+
+.assistant-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant-line.user .assistant-bubble {
+  color: #ffffff;
+  background: var(--market-blue);
+}
+
+.assistant-line.assistant .assistant-bubble {
+  background: var(--market-canvas);
+}
+
+.assistant-bubble.typing {
+  color: var(--market-muted);
+  font-style: italic;
+}
+
+.assistant-action {
+  padding: 14px 16px;
+  border: 1px solid var(--market-blue);
+  border-radius: 12px;
+  background: var(--market-soft-blue);
+}
+
+.assistant-action.dismissed {
+  border-color: var(--market-line);
+  color: var(--market-muted);
+  background: var(--market-canvas);
+}
+
+.assistant-action-kicker {
+  margin: 0 0 6px;
+  color: var(--market-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.assistant-action-title {
+  color: var(--market-ink);
+  font-weight: 700;
+}
+
+.assistant-action-text {
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--market-blue);
+  color: var(--market-ink);
+  white-space: pre-wrap;
+}
+
+.assistant-action-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.assistant-action-buttons button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.assistant-action-buttons .primary {
+  border: 1px solid var(--market-blue);
+  color: #ffffff;
+  background: var(--market-blue);
+}
+
+.assistant-action-buttons .secondary {
+  border: 1px solid var(--market-line);
+  color: var(--market-ink);
+  background: var(--market-card);
+}
+
+.assistant-action-done {
+  margin: 12px 0 0;
+  color: #1d5e33;
+  font-weight: 650;
+}
+
+.assistant-action-done a {
+  color: var(--market-blue);
+}
+
+.assistant-action-error,
+.assistant-error {
+  margin: 10px 0 0;
+  color: #b42318;
+}
+
+.assistant-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.assistant-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--market-line);
+  border-radius: 12px;
+  background: var(--market-card);
+}
+
+.assistant-form button {
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  background: var(--market-blue);
+  font-weight: 700;
+}
+
+.assistant-form button:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .assistant-line {
+    max-width: 100%;
+  }
+
+  .assistant-heading {
+    flex-direction: column;
+  }
+}

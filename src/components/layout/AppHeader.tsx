@@ -61,6 +61,10 @@ export function AppNavLinks() {
           <span className="unread-dot" aria-label="Unread messages" />
         )}
       </NavLink>
+
+      <NavLink className="header-action" to="/assistant">
+        Assistant
+      </NavLink>
     </>
   );
 }
