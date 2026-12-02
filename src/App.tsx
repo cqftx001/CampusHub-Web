@@ -15,6 +15,8 @@ import {
   CreateListingPage,
 } from "./pages/CreateListingPage";
 
+import { MessagesPage } from "./pages/MessagesPage";
+import { OrdersPage } from "./pages/OrdersPage";
 import { SignupPage } from "./pages/SignupPage";
 import {
   VerifyEmailPage,
@@ -49,11 +51,6 @@ export default function App() {
         element={<VerifyEmailPage />}
       />
 
-<Route
-  path="/verify-email"
-  element={<VerifyEmailPage />}
-/>
-
       <Route element={<ProtectedRoute />}>
 
         <Route
@@ -72,6 +69,21 @@ export default function App() {
         <Route
           path="/marketplace/listings/:listingId"
           element={<ListingDetailPage />}
+        />
+
+        <Route
+          path="/orders"
+          element={<OrdersPage />}
+        />
+
+        <Route
+          path="/messages"
+          element={<MessagesPage />}
+        />
+
+        <Route
+          path="/messages/:conversationId"
+          element={<MessagesPage />}
         />
       </Route>
 

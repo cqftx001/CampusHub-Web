@@ -9,7 +9,7 @@ import {
 import {
   changeMarketplaceListingStatus,
 } from "../api/marketplaceApi";
-import { useAuth } from "../auth/AuthContext";
+import { AppHeader } from "../components/layout/AppHeader";
 import { Pagination } from "../components/marketplace/Pagination";
 import {
   formatMarketplaceDate,
@@ -25,12 +25,14 @@ import type {
   SellerListingSummary,
 } from "../types/marketplace";
 import "../styles/marketplace.css";
+import "../styles/orders-chat.css";
 
 const PAGE_SIZE = 12;
 
 const VALID_STATUSES =
   new Set<ListingStatus>([
     "ACTIVE",
+    "RESERVED",
     "SOLD",
     "WITHDRAWN",
   ]);
@@ -40,13 +42,12 @@ const STATUS_LABELS: Record<
   string
 > = {
   ACTIVE: "Active",
+  RESERVED: "Reserved",
   SOLD: "Sold",
   WITHDRAWN: "Withdrawn",
 };
 
 export function MyListingsPage() {
-  const { logout } = useAuth();
-
   const [searchParams, setSearchParams] =
     useSearchParams();
 
@@ -154,38 +155,7 @@ export function MyListingsPage() {
 
   return (
     <main className="market-shell">
-      <header className="market-header">
-        <Link
-          className="market-brand"
-          to="/marketplace"
-        >
-          <span className="market-brand-mark">
-            C
-          </span>
-
-          <span>
-            CampusHub
-            <small>Seller Center</small>
-          </span>
-        </Link>
-
-        <nav className="market-account">
-          <Link
-            className="header-action"
-            to="/marketplace"
-          >
-            Browse listings
-          </Link>
-
-          <button
-            type="button"
-            className="header-action"
-            onClick={() => void logout()}
-          >
-            Sign out
-          </button>
-        </nav>
-      </header>
+      <AppHeader subtitle="Seller Center" />
 
       <section className="seller-listings-content">
         <div className="seller-listings-heading">
@@ -222,6 +192,7 @@ export function MyListingsPage() {
           {(
             [
               "ACTIVE",
+              "RESERVED",
               "SOLD",
               "WITHDRAWN",
             ] as ListingStatus[]
@@ -446,6 +417,15 @@ function SellerListingRow({
               Withdraw
             </button>
           </>
+        ) : listing.status === "RESERVED" ? (
+          // Reserved by a buyer: only the order flow (complete / cancel)
+          // may move it, so status buttons are hidden here.
+          <Link
+            className="seller-order-link"
+            to="/orders?role=SELLER"
+          >
+            View order
+          </Link>
         ) : (
           <button
             type="button"

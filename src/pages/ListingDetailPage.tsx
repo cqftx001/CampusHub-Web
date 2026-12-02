@@ -16,7 +16,10 @@ import {
   formatMarketplaceDate,
   formatMarketplacePrice,
 } from "../features/marketplace/marketplaceFormatters";
+import { AppHeader } from "../components/layout/AppHeader";
+import { ListingActions } from "../components/marketplace/ListingActions";
 import "../styles/marketplace.css";
+import "../styles/orders-chat.css";
 
 export function ListingDetailPage() {
   const { listingId } = useParams<{
@@ -43,28 +46,7 @@ export function ListingDetailPage() {
 
   return (
     <main className="market-shell">
-      <header className="market-header">
-        <Link
-          className="market-brand"
-          to="/marketplace"
-        >
-          <span className="market-brand-mark">
-            C
-          </span>
-
-          <span>
-            CampusHub
-            <small>Marketplace</small>
-          </span>
-        </Link>
-
-        <Link
-          className="header-action"
-          to="/marketplace"
-        >
-          Browse listings
-        </Link>
-      </header>
+      <AppHeader subtitle="Marketplace" />
 
       <section className="listing-detail-content">
         <Link
@@ -221,15 +203,10 @@ export function ListingDetailPage() {
                   </div>
                 </dl>
 
-                <div className="listing-v1-notice">
-                  <strong>Marketplace V1</strong>
-
-                  <p>
-                    Contact, checkout, and payment
-                    features will be added in a later
-                    release.
-                  </p>
-                </div>
+                <ListingActions
+                  listing={listing}
+                  onListingChanged={reloadListing}
+                />
               </aside>
 
               <section className="listing-description">
@@ -271,7 +248,7 @@ function getErrorMessage(
 ): string {
   if (error instanceof ApiError) {
     if (error.status === 404) {
-      return "This listing does not exist or is no longer active.";
+      return "This listing does not exist or is no longer available. It may have been reserved or sold.";
     }
 
     return error.message;
